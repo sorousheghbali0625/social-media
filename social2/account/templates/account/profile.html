@@ -1,0 +1,19 @@
+{% extends 'base.html'%}
+{% block content %}
+<h2 class="text-center">{{ user.username }}</h2>
+    <div class="card">
+    {% if request.user.id == user.id %}
+        <a href="{% url 'home:post-create' %}" class="btn btn-primary">+ Create</a>
+    {% endif %}
+
+    {% if request.user.id != user.id and not is_following%}
+        <a class="btn btn-success" href="{% url 'account:user-follow' user.id %}">Follow</a>
+    {% elif request.user.id != user.id and  is_following %}
+        <a class="btn btn-danger" href="{% url 'account:user-unfollow' user.id %}">UnFollow</a>
+    {% endif %}
+
+    {% for post in posts %}
+        <a href="{{ post.get_absolute_url }}" class="card-body">{{ post.title }}</a>
+    {% endfor %}
+    </div>
+{% endblock %}
